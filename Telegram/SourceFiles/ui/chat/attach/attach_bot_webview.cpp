@@ -15,6 +15,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "core/file_utilities.h"
 #include "core/shortcuts.h"
 #include "lang/lang_keys.h"
+#include "platform/platform_specific.h"
 #include "ui/boxes/confirm_box.h"
 #include "ui/chat/attach/attach_bot_downloads.h"
 #include "ui/chat/attach/attach_bot_webview_linux_shell.h"
@@ -1244,7 +1245,7 @@ Panel::Panel(Args &&args)
 	: nullptr)
 , _fullscreen(args.fullscreen)
 , _allowClipboardRead(args.allowClipboardRead)
-, _sameOrigin(args.sameOrigin) {
+	, _sameOrigin(args.sameOrigin) {
 	if (_externalShell) {
 		_widget->setAttribute(Qt::WA_DontShowOnScreen);
 		_externalLayer->boxAdded(
@@ -1255,6 +1256,10 @@ Panel::Panel(Args &&args)
 		) | rpl::on_next([=] {
 			setWebviewBlocked(false);
 		}, _widget->lifetime());
+	} else {
+		::Platform::SetWindowAppId(
+			_widget.get(),
+			QGuiApplication::desktopFileName() + u".webapp"_q);
 	}
 	_widget->setWindowFlag(Qt::WindowStaysOnTopHint, false);
 	_widget->setInnerSize(st::botWebViewPanelSize, true);
