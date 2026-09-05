@@ -555,6 +555,9 @@ void AttachChildWindow(not_null<QWidget*> child, not_null<QWidget*> owner) {
 	}
 }
 
+void SetWindowAppId(not_null<QWidget*> window, const QString &appId) {
+}
+
 void LaunchMaps(const Data::LocationPoint &point, Fn<void()> fail) {
 	if (!QDesktopServices::openUrl(
 		u"https://maps.apple.com/?q=Point&z=16&ll=%1,%2"_q.arg(

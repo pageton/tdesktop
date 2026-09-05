@@ -8,6 +8,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "calls/calls_window.h"
 
 #include "base/power_save_blocker.h"
+#include "platform/platform_specific.h"
 #include "ui/layers/layer_manager.h"
 #include "ui/layers/show.h"
 #include "ui/platform/ui_platform_window_title.h"
@@ -15,6 +16,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include "styles/style_calls.h"
 
+#include <QtGui/QGuiApplication>
 #include <QtGui/QWindow>
 
 namespace Calls {
@@ -97,6 +99,9 @@ Window::Window()
 {
 	_layerBg->setStyleOverrides(&st::groupCallBox, &st::groupCallLayerBox);
 	_layerBg->setHideByBackgroundClick(true);
+	Platform::SetWindowAppId(
+		window(),
+		QGuiApplication::desktopFileName() + u".call"_q);
 }
 
 Window::~Window() = default;
