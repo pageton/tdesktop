@@ -100,6 +100,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "history/view/controls/history_view_compose_stash_hint.h"
 #include "history/view/controls/history_view_draft_options.h"
 #include "history/view/controls/history_view_forward_panel.h"
+#include "history/view/controls/history_view_math_hint.h"
 #include "history/view/controls/history_view_rich_draft_preview.h"
 #include "history/view/controls/history_view_suggest_options.h"
 #include "history/view/controls/history_view_ttl_button.h"
@@ -514,6 +515,15 @@ HistoryWidget::HistoryWidget(
 				.canUse = [=] { return canUseComposeStash(); },
 			});
 	}
+	_mathHint = std::make_unique<HistoryView::Controls::MathHint>(
+		_field.data(),
+		[=](QString text) {
+			setFieldText(
+				{ text, {} },
+				TextUpdateEvent::SaveDraft,
+				FieldHistoryAction::NewEntry);
+			_field->setFocus();
+		});
 	_field->changes(
 	) | rpl::on_next([=] {
 		fieldChanged();
