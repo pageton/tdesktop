@@ -60,6 +60,7 @@ set(style_files
     chat_helpers/chat_helpers.style
     chat_helpers/emoji_picker_overlay.style
     history/view/history_view_settings_preview.style
+    history/view/controls/history_view_math_hint.style
     history/view/controls/history_view_voice_record_bar.style
     ui/controls/location_picker.style
     calls/calls.style

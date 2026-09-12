@@ -147,6 +147,7 @@ class ComposeAiButton;
 class ComposeAiRewrite;
 class ComposeTooltipManager;
 class RichDraftPreview;
+class MathHint;
 class StashManager;
 class StashHintManager;
 using AiTooltipManager = ComposeTooltipManager;
@@ -996,6 +997,7 @@ private:
 	std::shared_ptr<Ui::ChatStyle> _fieldChatStyle;
 	bool _cmdStartShown = false;
 	object_ptr<Ui::InputField> _field;
+	std::unique_ptr<HistoryView::Controls::MathHint> _mathHint;
 	std::unique_ptr<HistoryView::Controls::RichDraftPreview> _richDraftPreview;
 	const std::unique_ptr<HistoryView::Controls::ComposeAiRewrite> _aiRewrite;
 	base::unique_qptr<Ui::RpWidget> _fieldDisabled;
