@@ -18,6 +18,11 @@
         let
           pkgs = nixpkgs.legacyPackages.${system};
           tde2e = pkgs.tdlib.override { tde2eOnly = true; };
+          tdesktop-rust = pkgs.callPackage ./nix/tdesktop-rust.nix { };
+          tg-owt = pkgs.callPackage ./nix/tg-owt.nix { };
+          # nixpkgs' tg_owt lags the revision upstream's tgcalls submodule
+          # needs; feed the pinned build into the unwrapped inputs.
+          telegram-desktop-unwrapped = pkgs.telegram-desktop.unwrapped.override { tg_owt = tg-owt; };
         in
         {
           default = pkgs.mkShell {
@@ -28,7 +33,7 @@
             # (telegram-desktop.unwrapped): cmake, ninja, python3, pkg-config,
             # qtshadertools, gobject-introspection, Qt, tg_owt, tde2e tdlib,
             # ffmpeg, openal, hunspell, etc.
-            inputsFrom = [ pkgs.telegram-desktop.unwrapped ];
+            inputsFrom = [ telegram-desktop-unwrapped ];
 
             # Qt Quick support: optional in tdesktop's CMake, but present in
             # the official builds. qtimageformats is needed so CMake can find
@@ -37,17 +42,22 @@
             # the pangocairo pkg-config module required by upstream's
             # cmake/external/pango (MicroTeX text rendering).
             # rustc and cargo build the Rust widget helper (rustc 1.96+).
+            # tdesktop-rust is the tdesktop_rust umbrella archive holding all
+            # of the Rust libraries upstream links (tlottie, wallet-engine,
+            # tinyasr, tinylid, tmath, tmarkdown); the CMake build finds it
+            # through the prefix path below and skips its per-library
+            # find_library calls once the tdesktop_rust archive is present.
             packages = [
               tde2e
               pkgs.cargo
               pkgs.ccache
               pkgs.lld
+              pkgs.libpulseaudio
               pkgs.pango
               pkgs.qt6.qtdeclarative
               pkgs.qt6.qtimageformats
               pkgs.rustc
-              pkgs.tlottie
-              pkgs.wallet-engine
+              tdesktop-rust
             ];
 
             shellHook =
@@ -90,6 +100,7 @@
                 # CMake discovers Qt packages via PATH prefixes; qtimageformats
                 # ships no binaries, so put its store path on the prefix path.
                 export CMAKE_PREFIX_PATH="${pkgs.qt6.qtimageformats}''${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}"
+                export CMAKE_PREFIX_PATH="${tdesktop-rust}''${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}"
                 # like nixpkgs' cmake hook: shell inputs on the prefix path, one glib pinned above them
                 for _p in $buildInputs; do
                   export CMAKE_PREFIX_PATH="''${CMAKE_PREFIX_PATH}:$_p"
@@ -165,6 +176,16 @@
                 echo "    out/Debug/Telegram"
               '';
           };
+        }
+      );
+
+      packages = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          tdesktop-rust = pkgs.callPackage ./nix/tdesktop-rust.nix { };
         }
       );
 
