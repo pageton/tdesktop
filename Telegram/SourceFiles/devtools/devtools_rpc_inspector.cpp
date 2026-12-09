@@ -256,7 +256,7 @@ public:
 
 protected:
 	void paintEvent(QPaintEvent *e) override {
-		auto p = Painter(this);
+		auto p = QPainter(this);
 		p.setFont(st::semiboldFont);
 		p.setPen(isOver()
 			? st::windowActiveTextFg
@@ -288,7 +288,7 @@ public:
 
 protected:
 	void paintEvent(QPaintEvent *e) override {
-		auto p = Painter(this);
+		auto p = QPainter(this);
 		p.setFont(_active ? st::semiboldFont : st::boxTextFont);
 		p.setPen(_active
 			? st::windowActiveTextFg
@@ -339,7 +339,7 @@ public:
 
 protected:
 	void paintEvent(QPaintEvent *e) override {
-		auto p = Painter(this);
+		auto p = QPainter(this);
 		if (_selected) {
 			p.fillRect(rect(), st::windowBgOver);
 			p.fillRect(
@@ -474,7 +474,7 @@ public:
 
 protected:
 	void paintEvent(QPaintEvent *) override {
-		auto p = Painter(this);
+		auto p = QPainter(this);
 		if (!_rows.empty()) {
 			return;
 		}
@@ -729,7 +729,7 @@ public:
 
 protected:
 	void paintEvent(QPaintEvent *e) override {
-		auto p = Painter(this);
+		auto p = QPainter(this);
 		p.fillRect(rect(), st::windowBg);
 		p.fillRect(0, 0, width(), st::lineWidth, st::shadowFg);
 		p.fillRect(0, height() - st::lineWidth, width(), st::lineWidth, st::shadowFg);
@@ -1646,7 +1646,7 @@ protected:
 	}
 
 	void paintEvent(QPaintEvent *e) override {
-		auto p = Painter(this);
+		auto p = QPainter(this);
 		const auto divider = st::lineWidth;
 		const auto x = std::min(st::rpcInspectorLogWidth, width() / 2);
 		p.fillRect(
@@ -1701,7 +1701,7 @@ protected:
 	}
 
 	void paintEvent(QPaintEvent *e) override {
-		auto p = Painter(this);
+		auto p = QPainter(this);
 		p.fillRect(
 			0,
 			st::defaultTabsSlider.height - st::lineWidth,
